@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Invoice</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="invoice-container">
+
+<div class="invoice-header">
+<h1>TAX INVOICE</h1>
+<div class="company-info">
+<h2>SKYLLX Enterprises</h2>
+<p>123, Main Street, Commercial Complex</p>
+<p>Bangalore, Karnataka - 560001</p>
+<p>Phone: +91 9876543210 | Email: info@skyllx.com</p>
+<p><strong>GSTIN: 29ABCDE1234F1Z5</strong></p>
+</div>
+</div>
+
+<div class="invoice-section">
+<h3>Receiver Details</h3>
+<div class="details-grid">
+<div class="detail-item">
+<span class="label">Name:</span>
+<span class="value">{{name}}</span>
+</div>
+<div class="detail-item">
+<span class="label">Mobile:</span>
+<span class="value">{{mobile}}</span>
+</div>
+</div>
+</div>
+
+<div class="invoice-section">
+<h3>Billing Details</h3>
+<table class="invoice-table">
+<thead>
+<tr>
+<th>S.No</th>
+<th>Item</th>
+<th>Price</th>
+<th>GST %</th>
+<th>GST Amount</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+{% for item in bill_items %}
+<tr>
+<td>{{ loop.index }}</td>
+<td>{{ item.item }}</td>
+<td>₹{{ "%.2f"|format(item.price) }}</td>
+<td>{{ item.gst }}%</td>
+<td>₹{{ "%.2f"|format(item.gst_amount) }}</td>
+<td>₹{{ "%.2f"|format(item.total) }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+<div class="invoice-footer">
+<div class="total-section">
+<h2>Grand Total: ₹{{ "%.2f"|format(grand_total) }}</h2>
+</div>
+<button onclick="window.print()" class="print-btn">Print Invoice</button>
+<button onclick="window.location.href='/'" class="back-btn">New Bill</button>
+</div>
+
+</div>
+
+</body>
+</html>
